@@ -1,0 +1,50 @@
+name: Report a mistake or suggest a change
+description: Something wrong, unclear or out of date in one of the handbooks or on the website.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Safely Gathered.  The version and page code are printed at the bottom of every page.
+  - type: dropdown
+    id: document
+    attributes:
+      label: Which document?
+      options:
+        - Family Edition
+        - Stake & Ward Edition
+        - The website
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Printed in the page footer, for example v1.0.0.
+      placeholder: v1.0.0
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page code at the bottom right of the page, for example P3-01-02.  Leave blank for the website.
+      placeholder: P3-01-02
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - A mistake (wrong fact, number or step)
+        - Out of date (newer FEMA, Ready.gov or Church guidance)
+        - Hard to understand
+        - A typo or layout problem
+        - A suggestion or something missing
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change?
+      description: Quote the text if you can, say what's wrong and what it should say.  Include a source for any fact or guideline.
+    validations:
+      required: true
